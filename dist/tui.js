@@ -104,7 +104,8 @@ var tui_default = Plugin.define({
             }
           };
           const stop = rpc.events.on("selected", (event) => {
-            if (!active || event.data.sessionID !== sessionID || event.location.directory !== location.directory || event.location.workspaceID !== location.workspaceID)
+            const eventLocation = event.location;
+            if (!active || event.data.sessionID !== sessionID || eventLocation.directory !== location.directory || eventLocation.workspaceID !== location.workspaceID)
               return;
             version++;
             setMode(event.data.mode);

@@ -5,6 +5,8 @@ import { CompactionMode } from "./rpc"
 export default Plugin.define({
   id: "semidark.session-compaction.tui",
   setup(ctx) {
+    // Event locations carry workspaceID at runtime; the generated client type only declares directory.
+    type EventLocation = { directory: string; workspaceID?: string }
     return ctx.ui.slot({
       append: "prompt.footer.status",
       render: (props) => {
@@ -33,7 +35,8 @@ export default Plugin.define({
             } finally { toggling = false }
           }
           const stop = rpc.events.on("selected", (event) => {
-            if (!active || event.data.sessionID !== sessionID || event.location.directory !== location.directory || event.location.workspaceID !== location.workspaceID) return
+            const eventLocation = event.location as EventLocation
+            if (!active || event.data.sessionID !== sessionID || eventLocation.directory !== location.directory || eventLocation.workspaceID !== location.workspaceID) return
             version++
             setMode(event.data.mode as "short" | "long" | "unknown")
           })

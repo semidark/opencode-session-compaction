@@ -1,8 +1,27 @@
 {
-  "name": "opencode-session-compaction",
+  "name": "@semidark/opencode-session-compaction",
   "version": "0.1.0",
   "description": "Per-session context compaction controls for OpenCode",
   "license": "MIT",
+  "author": "Semidark",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/semidark/opencode-session-compaction.git"
+  },
+  "homepage": "https://github.com/semidark/opencode-session-compaction#readme",
+  "bugs": {
+    "url": "https://github.com/semidark/opencode-session-compaction/issues"
+  },
+  "keywords": [
+    "opencode",
+    "opencode-plugin",
+    "tui",
+    "compaction",
+    "context"
+  ],
+  "publishConfig": {
+    "access": "public"
+  },
   "type": "module",
   "exports": {
     ".": "./index.ts",
@@ -10,18 +29,22 @@
     "./gui-experimental": "./gui-experimental.cjs",
     "./rpc": "./rpc.ts"
   },
-  "files": ["index.ts", "dist/tui.js", "rpc.ts", "policy.ts", "gui-experimental.cjs", "tsconfig.json"],
+  "files": ["index.ts", "dist/tui.js", "rpc.ts", "policy.ts", "gui-experimental.cjs"],
   "scripts": {
     "build:tui": "bun run build.ts",
-    "test": "bun run build:tui && bun test"
+    "typecheck": "tsc --noEmit",
+    "test": "bun run build:tui && bun test",
+    "prepublishOnly": "bun run typecheck && bun run test"
   },
   "dependencies": {
-    "@opencode/plugin": "2.2.5",
-    "solid-js": "^1.9.0"
+    "@opencode/plugin": "2.4.1"
   },
   "devDependencies": {
     "@opentui/core": "^0.9.7",
-    "@opentui/solid": "^0.9.7"
+    "@opentui/solid": "^0.9.7",
+    "@types/bun": "^1.4.5",
+    "solid-js": "^1.9.0",
+    "typescript": "^5.9.0"
   },
   "peerDependencies": {
     "@opentui/core": ">=0.8.0",

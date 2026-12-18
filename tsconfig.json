@@ -1,6 +1,15 @@
 {
   "compilerOptions": {
+    "module": "esnext",
+    "moduleResolution": "bundler",
+    "target": "esnext",
     "jsx": "preserve",
-    "jsxImportSource": "@opentui/solid"
-  }
+    "jsxImportSource": "@opentui/solid",
+    "lib": ["ESNext"],
+    "types": ["bun"],
+    "strict": true,
+    "noEmit": true,
+    "skipLibCheck": true
+  },
+  "include": ["index.ts", "rpc.ts", "policy.ts", "tui.tsx", "*.test.ts"]
 }

@@ -10,7 +10,7 @@ The Git package's server component was verified on OpenCode 2.4.0. Dependency in
 {
   "$schema": "https://opencode.ai/config.json",
   "plugins": [{
-    "package": "github:semidark/opencode-session-compaction",
+    "package": "@semidark/opencode-session-compaction",
     "options": {
       "fraction": 0.3,
       "minContext": 272000,
@@ -34,7 +34,9 @@ The TUI indicator shows `Ctx: S` for Short, `Ctx: L` for Long, or `Ctx: ?` when 
 
 ## Development
 
-Run `bun install` and `bun run test`. The test script builds the TUI with the OpenTUI Solid compiler before testing the packed artifact. The package exports committed `dist/tui.js`, not raw TSX: OpenCode's runtime may ignore a dependency's tsconfig and otherwise fall back to React. The packed TUI is imported from an unrelated working directory and rendered without a JSX preload. Run `bun run build:tui` and commit the updated artifact whenever `tui.tsx` or its RPC contract changes. Runtime imports stay external so OpenCode can provide its own Solid/OpenTUI host. The Desktop entry is a standalone CommonJS file using host-provided modules; its RPC contract is duplicated and must stay in sync with `rpc.ts`. See [OpenCode plugin documentation](https://opencode.ai/docs/build/plugins). No npm release is implied by the GitHub repository.
+Run `bun install` and `bun run test`. Typecheck with `bun run typecheck`. The test script builds the TUI with the OpenTUI Solid compiler before testing the packed artifact. The package exports committed `dist/tui.js`, not raw TSX: OpenCode's runtime may ignore a dependency's tsconfig and otherwise fall back to React. The packed TUI is imported from an unrelated working directory and rendered without a JSX preload. Run `bun run build:tui` and commit the updated artifact whenever `tui.tsx` or its RPC contract changes. Runtime imports stay external so OpenCode can provide its own Solid/OpenTUI host. The Desktop entry is a standalone CommonJS file using host-provided modules; its RPC contract is duplicated and must stay in sync with `rpc.ts`. The Desktop entry targets the legacy Electron Desktop host; migration to the new `gui/plugin.toml` contract is tracked in a GitHub issue. See [OpenCode plugin documentation](https://opencode.ai/docs/build/plugins).
+
+To publish, bump `version` in `package.json`, commit, then push a tag: `git tag v<version> && git push --tags`. The `publish` workflow runs the checks and publishes to npm through OIDC trusted publishing with provenance.
 
 MIT licensed; see [LICENSE](LICENSE).
 

@@ -6,7 +6,7 @@ import { runInNewContext } from "node:vm"
 function host() {
   let current: any
   const effects: any[] = []
-  function createSignal(initial: any) {
+  function createSignal(initial: any): [() => any, (next: any) => void] {
     let value = initial
     const listeners = new Set<any>()
     return [() => { if (current) listeners.add(current); return value }, (next: any) => {
