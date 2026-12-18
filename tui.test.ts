@@ -49,7 +49,8 @@ test("published TUI entry imports and renders without falling back to React", as
     const output = await new Response(pack.stdout).text()
     const errors = await new Response(pack.stderr).text()
     expect(await pack.exited, errors).toBe(0)
-    const [manifest] = JSON.parse(output)
+    const parsed = JSON.parse(output)
+    const manifest = Array.isArray(parsed) ? parsed[0] : parsed
     expect(manifest.files.some((file: { path: string }) => file.path === "dist/tui.js")).toBe(true)
     const extract = Bun.spawn(["tar", "-xzf", join(directory, manifest.filename), "-C", directory])
     expect(await extract.exited).toBe(0)
